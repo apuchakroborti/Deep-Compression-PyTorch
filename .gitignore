@@ -7,6 +7,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# trained model
+*.ptmodel
+
 # C extensions
 *.so
 
@@ -28,6 +31,7 @@ wheels/
 .installed.cfg
 *.egg
 MANIFEST
+encodings/*
 
 # PyInstaller
 #  Usually these files are written by a python script from a template

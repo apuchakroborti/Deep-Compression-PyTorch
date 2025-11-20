@@ -51,19 +51,22 @@ else:
 
 # Loader
 kwargs = {'num_workers': 5, 'pin_memory': True} if use_cuda else {}
-train_loader = torch.utils.data.DataLoader(
-    datasets.MNIST('data', train=True, download=True,
-                   transform=transforms.Compose([
-                       transforms.ToTensor(),
-                       transforms.Normalize((0.1307,), (0.3081,))
-                   ])),
-    batch_size=args.batch_size, shuffle=True, **kwargs)
-test_loader = torch.utils.data.DataLoader(
-    datasets.MNIST('data', train=False, transform=transforms.Compose([
-                       transforms.ToTensor(),
-                       transforms.Normalize((0.1307,), (0.3081,))
-                   ])),
-    batch_size=args.test_batch_size, shuffle=False, **kwargs)
+# load datasets
+# ===== Load MNIST Dataset =====
+def load_data(transform):
+    train_dataset = datasets.MNIST(
+        root="./data", train=True, download=True, transform=transform)
+    
+    test_dataset = datasets.MNIST(
+        root="./data", train=False, download=True, transform=transform)
+    return train_dataset, test_dataset
+
+transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.1307,), (0.3081,))])
+train_dataset, test_dataset = load_data(transform)
+
+train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, **kwargs)
+
+test_loader = torch.utils.data.DataLoader(test_dataset, batch_size=args.test_batch_size, shuffle=False, **kwargs)
 
 
 # Define which model to use

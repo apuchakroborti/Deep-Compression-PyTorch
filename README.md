@@ -1,3 +1,25 @@
+## Instructions to run this code using Python 3.7+
+The original detailed instructions are given below. I've run the code and made a few changes to:
+
+1. Remove syntax errors related to the Python version.
+
+2. Customize the output to print the accuracy and related information as required.
+
+Since program training is time-consuming, the commands provided below allow you to run them in the background and store the execution logs.
+### Pruning
+``` bash
+$ screen -dmS pruning bash -c "python3 pruning.py > pruning.log 2>&1"
+```
+### Weight sharing
+``` bash
+$ screen -dmS weight_share bash -c "python3 weight_share.py saves/model_after_retraining.ptmodel > weight_share.log 2>&1"
+```
+### Huffman coding
+``` bash
+$ python3 huffman_encode.py saves/model_after_weight_sharing.ptmodel > huffman_coding.log 2>&1
+```
+
+# Orinial Instructions
 # Deep-Compression-PyTorch
 PyTorch implementation of 'Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding'  by Song Han, Huizi Mao, William J. Dally
 
